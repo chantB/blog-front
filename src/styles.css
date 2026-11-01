@@ -1,1 +1,72 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  background: #0b0b0e;
+  color: #e5e5ec;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.prose {
+  display: block;
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: #d4d4dc;
+}
+
+.prose p { margin: 0 0 1.5rem; }
+
+.prose h2 {
+  margin: 3rem 0 1rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.prose h3 { margin: 2rem 0 0.75rem; font-size: 1.25rem; color: #fff; }
+
+.prose a { color: #7fe3ff; }
+
+.prose ul,
+.prose ol { margin: 0 0 1.5rem; padding-left: 1.5rem; }
+
+.prose li { margin-bottom: 0.4rem; }
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #23232b;
+  margin: 1rem 0 1.5rem;
+}
+
+.prose blockquote {
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 1.25rem;
+  border-left: 3px solid #7a5cff;
+  background: #121216;
+  color: #b8b8c4;
+}
+
+.prose :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: #1b1b22;
+  color: #e0d8ff;
+  font-size: 0.92em;
+}
+
+.prose pre {
+  overflow-x: auto;
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 12px;
+  background: #0f0f14;
+  border: 1px solid #23232b;
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+.prose pre code { background: none; padding: 0; }
+
+.prose table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+.prose th,
+.prose td { padding: 0.6rem 0.8rem; border: 1px solid #23232b; text-align: left; }

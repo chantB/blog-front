@@ -1,0 +1,22 @@
+<section class="hero">
+  <h1>Ideas worth writing down</h1>
+  <p>Articles on technology, design, travel and books.</p>
+</section>
+
+<section class="section">
+  <h2>Browse by subject</h2>
+  <div class="topics">
+    @for (topic of topics; track topic.slug) {
+      <app-topic-chip [topic]="topic" />
+    }
+  </div>
+</section>
+
+<section class="section">
+  <h2>Latest articles</h2>
+  <div class="grid">
+    @for (article of articles; track article.slug) {
+      <app-article-card [article]="article" [topicName]="topicName(article.topic)" />
+    }
+  </div>
+</section>

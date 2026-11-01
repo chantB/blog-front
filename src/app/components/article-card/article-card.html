@@ -1,0 +1,26 @@
+<article class="card">
+  <a [routerLink]="['/articles', article().slug]" class="cover">
+    <img
+      [src]="article().coverImage"
+      [alt]="article().coverAlt"
+      width="600"
+      height="340"
+      loading="lazy"
+    />
+  </a>
+
+  <div class="body">
+    <div class="meta">
+      <span class="topic">{{ topicName() }}</span>
+      <time>{{ article().publishedAt | date: 'd MMM y' }}</time>
+    </div>
+
+    <h3>
+      <a [routerLink]="['/articles', article().slug]">{{ article().title }}</a>
+    </h3>
+
+    <p>{{ article().summary }}</p>
+
+    <a class="read" [routerLink]="['/articles', article().slug]">Read article →</a>
+  </div>
+</article>
