@@ -1,30 +1,50 @@
-@if (article(); as a) {
-  <article class="post">
-    <a class="back" routerLink="/">← Back to home</a>
+@switch (state().status) {
+  @case ('loading') {
+    <p class="state">Loading…</p>
+  }
 
-    <header>
-      <div class="meta">
-        <a class="topic" [routerLink]="['/topics', a.topic]">{{ topicName() }}</a>
-        <time>{{ a.publishedAt | date: 'MMMM d, y' }}</time>
-      </div>
-      <h1>{{ a.title }}</h1>
-      <p class="summary">{{ a.summary }}</p>
-    </header>
+  @case ('ready') {
+    @if (article(); as a) {
+      <article class="post">
+        <a class="back" routerLink="/">← Back to home</a>
 
-    <img
-      class="cover"
-      [src]="a.coverImage"
-      [alt]="a.coverAlt"
-      width="1100"
-      height="620"
-    />
+        <header>
+          <div class="meta">
+            <a class="topic" [routerLink]="['/topics', a.topic]">{{ topicName() }}</a>
+            <time>{{ a.publishedAt | date: 'MMMM d, y' }}</time>
+          </div>
+          <h1>{{ a.title }}</h1>
+          <p class="summary">{{ a.summary }}</p>
+        </header>
 
-    <markdown class="prose" [data]="a.content" />
-  </article>
-} @else {
-  <section class="missing">
-    <h1>Article not found</h1>
-    <p>This article doesn't exist or was moved.</p>
-    <a routerLink="/">Back to home</a>
-  </section>
+        @if (a.coverImage) {
+          <img
+            class="cover"
+            [src]="a.coverImage"
+            [alt]="a.coverAlt ?? ''"
+            width="1100"
+            height="620"
+          />
+        }
+
+        <markdown class="prose" [data]="a.content" />
+      </article>
+    }
+  }
+
+  @case ('notFound') {
+    <section class="missing">
+      <h1>Article not found</h1>
+      <p>This article doesn't exist or was moved.</p>
+      <a routerLink="/">Back to home</a>
+    </section>
+  }
+
+  @default {
+    <section class="missing">
+      <h1>Something went wrong</h1>
+      <p>The article could not be loaded. Please try again.</p>
+      <a routerLink="/">Back to home</a>
+    </section>
+  }
 }

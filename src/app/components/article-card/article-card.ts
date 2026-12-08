@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Article } from '../../models/article.model';
+import { ArticleSummary } from '../../models/article-summary.model';
 
 @Component({
   selector: 'app-article-card',
@@ -10,6 +10,6 @@ import { Article } from '../../models/article.model';
   styleUrl: './article-card.css',
 })
 export class ArticleCard {
-  article = input.required<Article>();
+  article = input.required<ArticleSummary>();
   topicName = input<string>('');
 }

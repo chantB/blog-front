@@ -1,13 +1,15 @@
 <article class="card">
-  <a [routerLink]="['/articles', article().slug]" class="cover">
-    <img
+  @if (article().coverImage) {
+    <a [routerLink]="['/articles', article().slug]" class="cover">
+      <img
       [src]="article().coverImage"
       [alt]="article().coverAlt"
       width="600"
       height="340"
       loading="lazy"
-    />
-  </a>
+      />
+    </a>
+  }
 
   <div class="body">
     <div class="meta">

@@ -2,6 +2,7 @@ import { Article } from '../models/article.model';
 
 export const ARTICLES: Article[] = [
   {
+    id: '1',
     slug: 'getting-started-with-angular',
     title: 'Getting started with Angular 21',
     summary: 'What I learned setting up my first Angular project.',
@@ -28,6 +29,7 @@ npx @angular/cli@21 new my-app
 `,
   },
   {
+    id: '2',
     slug: 'vector-databases-explained',
     title: 'Vector databases, explained simply',
     summary: 'What a vector database is and why it matters for AI search.',

@@ -1,12 +1,12 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject  } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { ARTICLES } from '../data/articles.data';
 import { TOPICS } from '../data/topics.data';
 import { Article } from '../models/article.model';
 import { Topic } from '../models/topic.model';
 import { CreateArticleRequest } from '../models/create-article-request.model';
+import { ArticleSummary } from '../models/article-summary.model';
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
@@ -22,18 +22,18 @@ export class ArticleService {
     return TOPICS.find(t => t.slug === slug)?.name ?? slug;
   }
 
-  getLatest(limit = 6): Article[] {
-    return [...ARTICLES]
-      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-      .slice(0, limit);
+  getLatest(limit = 6): Observable<ArticleSummary[]> {
+    const params = new HttpParams().set('limit', limit);
+    return this.http.get<ArticleSummary[]>(this.apiUrl, { params });
   }
 
-  getByTopic(topicSlug: string): Article[] {
-    return this.getLatest(ARTICLES.length).filter(a => a.topic === topicSlug);
+  getByTopic(topicSlug: string): Observable<ArticleSummary[]> {
+    const params = new HttpParams().set('topic', topicSlug).set('limit', 50);
+    return this.http.get<ArticleSummary[]>(this.apiUrl, { params });
   }
 
-  getBySlug(slug: string): Article | undefined {
-    return ARTICLES.find(a => a.slug === slug);
+  getBySlug(slug: string): Observable<Article> {
+    return this.http.get<Article>(`${this.apiUrl}/${encodeURIComponent(slug)}`);
   }
 
   create(request: CreateArticleRequest): Observable<Article> {

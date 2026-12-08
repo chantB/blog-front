@@ -1,1 +1,23 @@
-<p>topic-page works!</p>
+<a class="back" routerLink="/">← Back to home</a>
+
+<h1>{{ topicName() }}</h1>
+
+<div class="topics">
+  @for (topic of topics; track topic.slug) {
+    <app-topic-chip [topic]="topic" />
+  }
+</div>
+
+@if (articles(); as list) {
+  @if (list.length) {
+    <div class="grid">
+      @for (article of list; track article.slug) {
+        <app-article-card [article]="article" [topicName]="topicNameOf(article.topic)" />
+      }
+    </div>
+  } @else {
+    <p class="state">No articles in this subject yet.</p>
+  }
+} @else {
+  <p class="state">Loading…</p>
+}
