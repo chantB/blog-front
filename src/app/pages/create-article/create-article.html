@@ -1,0 +1,79 @@
+<h1>New article</h1>
+
+@if (created(); as a) {
+  <div class="success">
+    Article "{{ a.title }}" was created with slug <strong>{{ a.slug }}</strong>.
+  </div>
+}
+
+@if (serverError()) {
+  <div class="alert">{{ serverError() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" type="text" formControlName="title" />
+    @if (fieldError('title'); as e) { <p class="error">{{ e }}</p> }
+  </div>
+
+  <div class="field">
+    <label for="slug">Slug <span class="hint">(optional, generated from the title)</span></label>
+    <input id="slug" type="text" formControlName="slug" placeholder="my-first-article" />
+    @if (fieldError('slug'); as e) { <p class="error">{{ e }}</p> }
+  </div>
+
+  <div class="field">
+    <label for="topic">Topic</label>
+    <select id="topic" formControlName="topic">
+      <option value="" disabled>Choose a topic</option>
+      @for (t of topics; track t.slug) {
+        <option [value]="t.slug">{{ t.name }}</option>
+      }
+    </select>
+    @if (fieldError('topic'); as e) { <p class="error">{{ e }}</p> }
+  </div>
+
+  <div class="field">
+    <label for="summary">Summary</label>
+    <textarea id="summary" rows="3" formControlName="summary"></textarea>
+    <p class="counter">{{ form.controls.summary.value.length }} / 500</p>
+    @if (fieldError('summary'); as e) { <p class="error">{{ e }}</p> }
+  </div>
+
+  <div class="field">
+    <label for="coverImage">Cover image <span class="hint">(optional, path or URL)</span></label>
+    <input
+      id="coverImage"
+      type="text"
+      formControlName="coverImage"
+      placeholder="/images/covers/angular.jpg"
+    />
+    @if (fieldError('coverImage'); as e) { <p class="error">{{ e }}</p> }
+  </div>
+
+  <div class="field">
+    <label for="coverAlt">Cover image description <span class="hint">(optional)</span></label>
+    <input id="coverAlt" type="text" formControlName="coverAlt" />
+    @if (fieldError('coverAlt'); as e) { <p class="error">{{ e }}</p> }
+  </div>
+
+  <div class="field">
+    <label for="content">Content (Markdown)</label>
+    <div class="editor">
+      <textarea id="content" rows="16" formControlName="content"></textarea>
+      <div class="preview">
+        <p class="preview-title">Preview</p>
+        <markdown class="prose" [data]="form.controls.content.value" />
+      </div>
+    </div>
+    @if (fieldError('content'); as e) { <p class="error">{{ e }}</p> }
+  </div>
+
+  <div class="actions">
+    <a routerLink="/" class="btn btn-ghost">Cancel</a>
+    <button type="submit" class="btn btn-solid" [disabled]="submitting()">
+      {{ submitting() ? 'Publishing…' : 'Publish article' }}
+    </button>
+  </div>
+</form>

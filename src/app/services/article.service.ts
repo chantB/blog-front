@@ -1,11 +1,19 @@
-import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject  } from '@angular/core';
+import { Observable } from 'rxjs';
+
 import { ARTICLES } from '../data/articles.data';
 import { TOPICS } from '../data/topics.data';
 import { Article } from '../models/article.model';
 import { Topic } from '../models/topic.model';
+import { CreateArticleRequest } from '../models/create-article-request.model';
 
 @Injectable({ providedIn: 'root' })
 export class ArticleService {
+
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = '/api/articles';
+
   getTopics(): Topic[] {
     return TOPICS;
   }
@@ -26,5 +34,9 @@ export class ArticleService {
 
   getBySlug(slug: string): Article | undefined {
     return ARTICLES.find(a => a.slug === slug);
+  }
+
+  create(request: CreateArticleRequest): Observable<Article> {
+    return this.http.post<Article>(this.apiUrl, request);
   }
 }

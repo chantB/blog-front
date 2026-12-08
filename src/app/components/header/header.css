@@ -5,15 +5,15 @@
   overflow: hidden;
   background-color: #0a0a0c;
   background-image:
-    /* sprinkles */
+
     radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, transparent 60%),
     radial-gradient(1px 1px at 90px 12px, rgba(255, 255, 255, 0.8), transparent 60%),
     radial-gradient(1.5px 1.5px at 160px 44px, #b9a7ff, transparent 60%),
     radial-gradient(1px 1px at 120px 52px, #7fe3ff, transparent 60%),
     radial-gradient(2px 2px at 310px 36px, #ffd9a0, transparent 60%),
-    /* glossy sheen */
+
     linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 55%),
-    /* colored glows */
+
     radial-gradient(ellipse at 15% 0%, rgba(120, 90, 255, 0.2), transparent 55%),
     radial-gradient(ellipse at 85% 100%, rgba(0, 200, 255, 0.14), transparent 55%);
   background-size:
